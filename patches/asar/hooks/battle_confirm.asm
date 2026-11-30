@@ -1,11 +1,14 @@
-; M1: sample controller at battle-confirm; if X held, request skip for this fight.
-; Implementation TBD after !hook_battle_confirm is filled from emulator traces.
+; Battle-confirm hijack installer (Phase A.1).
+; Fill !hook_* and !wram_joypad1 from calibration, then set !APPLY_HOOKS = 1.
 
-; Pseudocode:
-;   LDA joypad
-;   BIT #X
-;   BEQ +
-;   LDA !wram_debug_flags
-;   ORA #!debug_skip_battle
-;   STA !wram_debug_flags
-; + return to original confirm path
+if !APPLY_HOOKS != 0
+
+assert !hook_battle_confirm != $000000, "calib H3: !hook_battle_confirm"
+assert !hook_battle_confirm_return != $000000, "calib H3: !hook_battle_confirm_return"
+assert !wram_joypad1 != $000000, "calib H4: !wram_joypad1"
+
+; --- site: overwrite with long jump into freecode ---
+org !hook_battle_confirm
+    jml Confirm_Hijack
+
+endif

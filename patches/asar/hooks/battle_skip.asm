@@ -1,5 +1,15 @@
-; Reuse / gate the stock path that honors !wram_debug_flags bit !debug_skip_battle ($40).
-; After battle resolution, clear bit $40 so the next fight is opt-in again (community behavior).
+; Battle-end clear-skip installer + skip-path notes (Phase A.1).
 
-; M1 goal: skip formal battle scene + readable HP/damage result.
-; M2 may replace debug result window with map FX state machine (see map_fx.asm).
+; Behavior target (community spec, self-implemented):
+; - $7E1058 bit6 ($40) → stock skips formal battle scene
+; - After fight, clear bit6 so next fight is opt-in again
+
+if !APPLY_HOOKS != 0
+
+assert !hook_battle_end != $000000, "calib H5: !hook_battle_end"
+assert !hook_battle_end_return != $000000, "calib H5: !hook_battle_end_return"
+
+org !hook_battle_end
+    jml End_Hijack
+
+endif

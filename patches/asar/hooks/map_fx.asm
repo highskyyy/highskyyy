@@ -1,3 +1,4 @@
-; M2: map-side attack / hit FX state machine (1v1 first).
-; Prefer reusing repair-kit / MAP-weapon sprite routines over new assets.
-; Known community risk: counterattack chain and frame budget — see project plan §3.
+; Phase B — map-side attack / hit FX state machine (1v1 first).
+; Prefer stock repair / MAP-weapon sprites. Not started until A.1 hooks land.
+
+print "Phase B map_fx: stub"

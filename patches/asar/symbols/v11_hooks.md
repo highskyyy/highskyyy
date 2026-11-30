@@ -1,13 +1,20 @@
-# v1.1 ROM hooks（待标定）
+# v1.1 ROM hooks（标定表）
 
-目标 CRC32：`63883E1E`（无 header）。
+目标 CRC32：`63883E1E`（无 header）。  
+填完后：写入 `config.asm`，设 `!APPLY_HOOKS = 1`，贴 stolen bytes 到 `free_space.asm` 的 hijack。
 
-| 符号 | 总线址 | 说明 | 状态 |
-|------|--------|------|------|
-| `hook_battle_confirm` | TBD | 战斗开始确认、采样按键 | 空 |
-| 读 `$7E1058` | TBD | 决定是否省略战斗动画 | 空 |
-| 写 `$7E1058` 清除点 | TBD | 战斗结束复位 `$40` | 空 |
-| 修理装置地图数字 | TBD | HP 飘字可复用候选 | 空 |
-| MAP 兵器命中特效 | TBD | 攻击特效可复用候选 | 空 |
+| ID | 符号 | 总线址 | 状态 |
+|----|------|--------|------|
+| H1 | 读 `$7E1058` PC | TBD | 空 |
+| H2 | 写 `$7E1058` PC | TBD | 空 |
+| H3 | `!hook_battle_confirm` / return | TBD | 空 |
+| H4 | `!wram_joypad1` | TBD | 空 |
+| H5 | `!hook_battle_end` / return | TBD | 空 |
+| R1 | `!hook_result_window` | TBD | 空 |
+| R2 | dmg RAM → `!wram_dmg_to_*` | TBD | 空 |
+| R3 | HP ptr → `!wram_*_hp_ptr` | TBD | 空 |
+| R4 | `!rtn_print_number` | TBD | 空 |
 
-标定方法：bsnes+/Mesen-S 对 `$7E1058` 写断点 + 金手指 `$40` 打一架，记录调用栈。
+旁证（非 UX）：PAR `CB044940` → `$CB0449=$40`（file `$0B0449`）。
+
+清单步骤：`docs/calibration-checklist.md`
