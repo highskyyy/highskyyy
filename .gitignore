@@ -1,0 +1,12 @@
+# Never commit ROMs or build products
+roms/
+build/
+*.sfc
+*.smc
+*.fig
+*.swc
+*.bps
+*.ips
+*.xdelta
+*.zip
+.DS_Store
